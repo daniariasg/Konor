@@ -1,0 +1,36 @@
+erDiagram
+    ALUMNO ||--o{ ASIGNACION_TURNO : participa
+    TURNO ||--o{ ASIGNACION_TURNO : incluye
+    ASIGNACION_TURNO ||--o{ ASISTENCIA_AUDITORIA : registra
+    ALUMNO ||--o{ AJUSTE_LEDGER : recibe
+    TURNO |o--o{ AJUSTE_LEDGER : referencia
+    ALUMNO {
+        int id_alumno PK
+        string rut
+    }
+    TURNO {
+        int id_turno PK
+        int cupos
+        string estado
+    }
+    ASIGNACION_TURNO {
+        int id_asignacion PK
+        int id_alumno FK
+        int id_turno FK
+        decimal horas_validadas
+    }
+    ASISTENCIA_AUDITORIA {
+        bigint id_auditoria PK
+        int id_asignacion FK
+    }
+    AJUSTE_LEDGER {
+        int id_ajuste PK
+        int id_alumno FK
+        int id_turno FK
+        decimal delta_horas
+        string justificacion
+    }
+    CONFIGURACION_SISTEMA {
+        decimal valor_hora
+        decimal tope_horas_mensual
+    }
